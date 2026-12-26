@@ -169,17 +169,46 @@ void zustandSenden() {
 uint32_t letzterWlanVersuch = 0, letzterMqttVersuch = 0;
 bool warVerbunden = false;
 
+const char* wlanStatusText(wl_status_t s) {
+  switch (s) {
+    case WL_NO_SSID_AVAIL: return "WLAN nicht gefunden (Name falsch oder nur 5 GHz?)";
+    case WL_CONNECT_FAILED: return "Verbindung fehlgeschlagen (Passwort?)";
+    case WL_CONNECTION_LOST: return "Verbindung verloren";
+    case WL_DISCONNECTED: return "getrennt / verbindet noch";
+    case WL_IDLE_STATUS: return "wartet";
+    default: return "?";
+  }
+}
+
+void wlanEreignis(WiFiEvent_t ev, WiFiEventInfo_t info) {
+  if (ev == ARDUINO_EVENT_WIFI_STA_DISCONNECTED) {
+    uint8_t r = info.wifi_sta_disconnected.reason;
+    const char* t = r == 201 ? "AP nicht gefunden (Name/2,4 GHz pruefen)"
+                  : (r == 202 || r == 15 || r == 204) ? "Anmeldung abgelehnt (Passwort pruefen)"
+                  : "";
+    Serial.printf("WLAN: getrennt, Grund %u %s\n", r, t);
+  } else if (ev == ARDUINO_EVENT_WIFI_STA_GOT_IP) {
+    Serial.printf("WLAN: verbunden, IP %s, RSSI %d dBm\n", WiFi.localIP().toString().c_str(),
+                  WiFi.RSSI());
+  }
+}
+
 void netzwerk(uint32_t jetzt) {
   if (WiFi.status() != WL_CONNECTED) {
     if (warVerbunden) {
       Serial.println("WLAN: Verbindung verloren -> hoechste Stufe (lokal)");
       warVerbunden = false;
     }
-    if (jetzt - letzterWlanVersuch >= WLAN_RETRY_MS || letzterWlanVersuch == 0) {
-      letzterWlanVersuch = jetzt;
+    // Einmal starten, danach verbindet der ESP32 selbst neu (Auto-Reconnect). Nur Status melden.
+    if (letzterWlanVersuch == 0) {
       Serial.printf("WLAN: verbinde mit %s ...\n", WLAN_SSID);
-      WiFi.disconnect();
       WiFi.begin(WLAN_SSID, WLAN_PASSWORT);  // kehrt sofort zurück
+      letzterWlanVersuch = jetzt;
+    } else if (jetzt - letzterWlanVersuch >= WLAN_RETRY_MS) {
+      letzterWlanVersuch = jetzt;
+      wl_status_t st = WiFi.status();
+      Serial.printf("WLAN: noch nicht verbunden, Status %d: %s (Befehl 'scan' hilft)\n", st,
+                    wlanStatusText(st));
     }
     return;
   }
@@ -316,7 +345,7 @@ void ausgabenSetzen(uint32_t jetzt, const Ausgaben& a) {
 // ---------- Serielle Befehle ----------
 void hilfe() {
   Serial.println(F("Befehle: status | bank 1..3 | gas an|aus | bewegung | knopf | karte 1..3 |"
-                   " geld 0..100 | speicher loeschen | hilfe"));
+                   " geld 0..100 | scan | speicher loeschen | hilfe"));
 }
 
 void statusAusgeben() {
@@ -338,11 +367,52 @@ void statusAusgeben() {
   }
 }
 
+const char* authText(wifi_auth_mode_t a) {
+  switch (a) {
+    case WIFI_AUTH_OPEN: return "offen";
+    case WIFI_AUTH_WEP: return "WEP";
+    case WIFI_AUTH_WPA_PSK: return "WPA";
+    case WIFI_AUTH_WPA2_PSK: return "WPA2";
+    case WIFI_AUTH_WPA_WPA2_PSK: return "WPA/WPA2";
+    case WIFI_AUTH_WPA3_PSK: return "WPA3";
+    case WIFI_AUTH_WPA2_WPA3_PSK: return "WPA2/WPA3";
+    case WIFI_AUTH_WPA2_ENTERPRISE: return "WPA2-Enterprise";
+    default: return "anders";
+  }
+}
+
+void wlanScan() {
+  // Diagnosebefehl, blockiert ca. 2-3 s (nur auf Befehl)
+  Serial.println("WLAN-Scan (nur 2,4 GHz sichtbar) ...");
+  bool warOnline = WiFi.status() == WL_CONNECTED;
+  if (!warOnline) {  // laufenden Verbindungsversuch anhalten, sonst schlägt der Scan fehl
+    WiFi.setAutoReconnect(false);
+    WiFi.disconnect(false, false);
+    delay(300);
+  }
+  int n = WiFi.scanNetworks();
+  Serial.printf("  %d Netze gefunden\n", n);
+  bool gefunden = false;
+  for (int k = 0; k < n; k++) {
+    bool meins = WiFi.SSID(k) == WLAN_SSID;
+    gefunden |= meins;
+    Serial.printf("  %s %-24s RSSI %4d dBm  Kanal %2d  %s\n", meins ? "->" : "  ", WiFi.SSID(k).c_str(),
+                  WiFi.RSSI(k), WiFi.channel(k), authText(WiFi.encryptionType(k)));
+  }
+  if (!gefunden) Serial.printf("  '%s' NICHT gefunden (5-GHz-Netz? Name exakt pruefen)\n", WLAN_SSID);
+  WiFi.scanDelete();
+  if (!warOnline) {
+    WiFi.setAutoReconnect(true);
+    WiFi.begin(WLAN_SSID, WLAN_PASSWORT);
+  }
+}
+
 void befehl(String z) {
   z.trim();
   z.toLowerCase();
   if (z == "hilfe" || z == "?") hilfe();
   else if (z == "status") statusAusgeben();
+  else if (z == "scan") wlanScan();
   else if (z.startsWith("bank ")) {
     int n = z.substring(5).toInt();
     if (n >= 1 && n <= 3) {
@@ -415,6 +485,7 @@ void setup() {
   hilfe();
 
   WiFi.mode(WIFI_STA);
+  WiFi.onEvent(wlanEreignis);
   WiFi.setAutoReconnect(true);
   netz.setConnectionTimeout(MQTT_CONNECT_TIMEOUT_MS);
   mqtt.setServer(TB_HOST, TB_PORT);

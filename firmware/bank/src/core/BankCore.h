@@ -70,6 +70,7 @@ struct Konfig {
   uint32_t aufwaermMs = 20000;     // MQ2 aufwärmen, Sensor in dieser Zeit ignorieren
   uint32_t gasFreiMs = 10000;      // so lange kein Gas, bevor die Karte den Gasalarm beenden darf
   uint32_t pirSperreMs = 30000;    // nach Quittieren eines Einbruchs PIR so lange ignorieren
+  uint32_t pirAufwaermMs = 30000;  // PIR nach dem Einschalten ignorieren (liefert anfangs HIGH)
   uint32_t piepMs = 150;           // kurzer Warnpiepser
   uint8_t grenzeMittel = 30;       // ab 30 % mittlere Stufe
   uint8_t grenzeHoch = 70;         // über 70 % höchste Stufe ("voll")

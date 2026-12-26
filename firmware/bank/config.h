@@ -40,7 +40,7 @@
 
 // ---------- Zeiten ----------
 #define LEBENSZEICHEN_MS   5000   // alle 5 s Zustand an ThingsBoard
-#define WLAN_RETRY_MS     10000
+#define WLAN_RETRY_MS     30000  // neuer Versuch erst, wenn der alte sicher vorbei ist
 #define MQTT_RETRY_MS      5000
 #define MQTT_CONNECT_TIMEOUT_MS 1000  // TCP-Verbindungsaufbau, kurz halten (Hauptschleife)
 #define MQTT_KEEPALIVE_S     10

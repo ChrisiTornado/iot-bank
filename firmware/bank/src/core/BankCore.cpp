@@ -184,7 +184,8 @@ void BankCore::schritt(const Eingaben& e) {
   // 3) Einbruch: nur bei höchster Stufe ist der Bewegungsmelder scharf
   if (pirSperre_ && abgelaufen(jetzt, pirSperreSeit_, k_.pirSperreMs)) pirSperre_ = false;
   const bool pirScharf = (stufe == HOECHSTE);
-  if (pirScharf && e.bewegung && !einbruch_ && !pirSperre_) {
+  const bool pirBereit = abgelaufen(jetzt, startMs_, k_.pirAufwaermMs);
+  if (pirScharf && pirBereit && e.bewegung && !einbruch_ && !pirSperre_) {
     einbruch_ = true;
     geaendert_ = true;
     meldung("EINBRUCH ausgeloest");
