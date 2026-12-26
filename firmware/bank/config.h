@@ -48,13 +48,24 @@
 // ---------- RFID-Karten ----------
 // UIDs auslesen: Karte an den Leser halten, der Serielle Monitor zeigt
 //   "RFID: unbekannte Karte UID=XX:XX:XX:XX"
-// Diese UID hier bei der richtigen Filiale eintragen und neu flashen.
+// Die UID gehört in secrets.h (nicht eingecheckt, persönliche Karten), z. B.:
+//   #define KARTE_F3 "04:5B:2C:62:60:6E:80"
+// Jede Filiale muss alle drei UIDs kennen. Ohne Karte: im Seriellen Monitor "karte 3".
+#ifndef KARTE_F1
+#define KARTE_F1 "00:00:00:01"  // Platzhalter
+#endif
+#ifndef KARTE_F2
+#define KARTE_F2 "00:00:00:02"  // Platzhalter
+#endif
+#ifndef KARTE_F3
+#define KARTE_F3 "00:00:00:03"  // Platzhalter
+#endif
 struct KarteZuordnung {
   uint8_t filiale;
   const char* uid;
 };
 static const KarteZuordnung KARTEN[] = {
-    {1, "00:00:00:01"},  // Filiale 1 (Michael)    -> echte UID eintragen
-    {2, "00:00:00:02"},  // Filiale 2 (Benjamin)   -> echte UID eintragen
-    {3, "00:00:00:03"},  // Filiale 3 (Christophe) -> echte UID eintragen
+    {1, KARTE_F1},  // Filiale 1 (Michael)
+    {2, KARTE_F2},  // Filiale 2 (Benjamin)
+    {3, KARTE_F3},  // Filiale 3 (Christophe)
 };

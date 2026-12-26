@@ -13,12 +13,12 @@
 #include <WiFi.h>
 #include <Wire.h>
 
-#include "config.h"
 #if __has_include("secrets.h")
 #include "secrets.h"
 #else
 #error "secrets.h fehlt: cp secrets.h.example secrets.h und ausfüllen"
 #endif
+#include "config.h"  // nach secrets.h, damit KARTE_Fx dort gesetzt werden kann
 #include "src/core/BankCore.h"
 
 using namespace bank;
@@ -265,7 +265,7 @@ int8_t rfidLesen(uint32_t jetzt) {
       return (int8_t)k.filiale;
     }
   }
-  Serial.printf("RFID: unbekannte Karte UID=%s  (in config.h unter KARTEN eintragen)\n", uid);
+  Serial.printf("RFID: unbekannte Karte UID=%s  (in secrets.h als KARTE_Fx eintragen)\n", uid);
   return -1;
 }
 

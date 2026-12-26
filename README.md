@@ -72,4 +72,6 @@ thingsboard/              docker-compose.yml, export/ (Rule Chain, Geräteprofil
 tests/                    Unit-Tests der Logik
 ```
 
+**Kollegen und Tests: [ANLEITUNG.md](ANLEITUNG.md)** (kompakt: Haus einrichten, alle Fälle testen).
+
 Weitere Dokumente: [ARCHITEKTUR.md](ARCHITEKTUR.md), [NÄCHSTE_SCHRITTE.md](NÄCHSTE_SCHRITTE.md).

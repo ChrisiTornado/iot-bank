@@ -83,7 +83,7 @@ Hinweis: Läuft das echte Haus als bank3, darf der Simulator nicht gleichzeitig 
 
 ### 2.2 RFID-UIDs auslesen [ungetestet]
 1. Karte an den Leser halten. Der Monitor zeigt `RFID: unbekannte Karte UID=AB:CD:EF:12`.
-2. In `firmware/bank/config.h` unter `KARTEN` die UID bei der richtigen Filiale eintragen.
+2. In `firmware/bank/secrets.h` als `#define KARTE_F3 "..."` (bzw. F1/F2) eintragen. Erledigt für F3: Karte `04:5B:…` wurde viermal mit gleicher UID gelesen [Haus], die Zuordnung als Filiale 3 ist noch nicht bestätigt.
 3. `make flashen`.
 4. Erneut vorhalten. Erwartet: `RFID: Karte Filiale 3 (UID=...)`.
 
@@ -114,6 +114,8 @@ Vorher: `make sim BANKS="1 2"` in einem zweiten Terminal und das Dashboard im Br
 - Der Simulator ist für Handtests gedacht. Das Zeitverhalten des ESP32 (WLAN-Abbrüche) bildet er nur grob ab.
 
 ## 3. Anleitung für Michael (Filiale 1) und Benjamin (Filiale 2)
+
+> Kompakte Fassung mit Testtabelle: **ANLEITUNG.md**. Hinweis: Die Karten-UIDs stehen jetzt als `KARTE_F1..3` in `secrets.h`, nicht mehr in `config.h`.
 
 Voraussetzung: euer Haus muss den Rechner mit ThingsBoard erreichen.
 - Gleiches WLAN wie der Mac: das klappt so, wie es ist.
