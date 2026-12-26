@@ -1,0 +1,941 @@
+{
+  "ruleChain": {
+    "id": {
+      "entityType": "RULE_CHAIN",
+      "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+    },
+    "createdTime": 1798316293234,
+    "tenantId": {
+      "entityType": "TENANT",
+      "id": "60640c30-0169-11f2-a015-af5f8c5d85c1"
+    },
+    "name": "Bankverbund",
+    "type": "CORE",
+    "firstRuleNodeId": {
+      "entityType": "RULE_NODE",
+      "id": "60882410-016b-11f2-a015-af5f8c5d85c1"
+    },
+    "root": false,
+    "debugMode": false,
+    "externalId": null,
+    "version": 7,
+    "configuration": null,
+    "additionalInfo": null
+  },
+  "metadata": {
+    "ruleChainId": {
+      "entityType": "RULE_CHAIN",
+      "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+    },
+    "version": 7,
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60882410-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109457,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+        "name": "Nachrichtentyp",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "version": 0
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 150
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b20-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgTimeseriesNode",
+        "name": "Zeitreihe speichern",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "defaultTTL": 0,
+          "useServerTs": false,
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          }
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 150
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b21-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Client-Attribute speichern",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          },
+          "scope": "CLIENT_SCOPE",
+          "notifyDevice": false,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": true
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 860,
+          "layoutY": 150
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b22-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Ist Zustandsmeldung?",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "return msg.ueberfallId != null && metadata.deviceName != null;"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 1140,
+          "layoutY": 150
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b23-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Zustand verteilen",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "\nvar n = metadata.deviceName.replace('bank', '');\nvar keys = ['geld', 'gas', 'einbruch', 'ueberfall', 'ueberfallId', 'ack1', 'ack2', 'ack3'];\nvar s = {};\nfor (var i = 0; i < keys.length; i++) {\n    var k = keys[i];\n    if (msg[k] != null) { s[k] = msg[k]; }\n}\nvar out = {};\nout['b' + n] = s;\nmetadata.scope = 'SHARED_SCOPE';\nreturn {msg: out, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 270
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b24-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+        "name": "Zu bank1",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "originatorSource": "ENTITY",
+          "entityType": "DEVICE",
+          "entityNamePattern": "bank1",
+          "relationsQuery": {
+            "direction": "FROM",
+            "maxLevel": 1,
+            "filters": [],
+            "fetchLastLevelOnly": false
+          }
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 270
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b25-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+        "name": "Zu bank2",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "originatorSource": "ENTITY",
+          "entityType": "DEVICE",
+          "entityNamePattern": "bank2",
+          "relationsQuery": {
+            "direction": "FROM",
+            "maxLevel": 1,
+            "filters": [],
+            "fetchLastLevelOnly": false
+          }
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 860,
+          "layoutY": 270
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60884b26-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109458,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbChangeOriginatorNode",
+        "name": "Zu bank3",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "originatorSource": "ENTITY",
+          "entityType": "DEVICE",
+          "entityNamePattern": "bank3",
+          "relationsQuery": {
+            "direction": "FROM",
+            "maxLevel": 1,
+            "filters": [],
+            "fetchLastLevelOnly": false
+          }
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 1140,
+          "layoutY": 270
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887230-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Shared speichern + an Gerät",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          },
+          "scope": "SHARED_SCOPE",
+          "notifyDevice": true,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": true
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 390
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887231-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.filter.TbJsSwitchNode",
+        "name": "Alarmart",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "\nvar g = 'gas_aus';\nif (msg.gas == true) { g = 'gas_an'; }\nvar e = 'einbruch_aus';\nif (msg.einbruch == true) { e = 'einbruch_an'; }\nvar u = 'ueberfall_aus';\nif (msg.ueberfall == true) { u = 'ueberfall_an'; }\nvar r = [];\nr.add(g);\nr.add(e);\nr.add(u);\nreturn r;\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 390
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887232-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Alarm Gasangriff",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Gasangriff",
+          "severity": "MAJOR",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {filiale: metadata.deviceName};\nif (msg.ueberfallId != null) { details.ueberfallId = msg.ueberfallId; }\nreturn details;\n",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": true,
+          "dynamicSeverity": false,
+          "relationTypes": []
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 860,
+          "layoutY": 390
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887233-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Ende Gasangriff",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Gasangriff",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\ndetails.beendet = true;\nreturn details;\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 1140,
+          "layoutY": 390
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887234-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Alarm Einbruch",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Einbruch",
+          "severity": "MAJOR",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {filiale: metadata.deviceName};\nif (msg.ueberfallId != null) { details.ueberfallId = msg.ueberfallId; }\nreturn details;\n",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": true,
+          "dynamicSeverity": false,
+          "relationTypes": []
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 510
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887235-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Ende Einbruch",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Einbruch",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\ndetails.beendet = true;\nreturn details;\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 510
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60887236-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109459,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Alarm Überfall",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Überfall",
+          "severity": "CRITICAL",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {filiale: metadata.deviceName};\nif (msg.ueberfallId != null) { details.ueberfallId = msg.ueberfallId; }\nreturn details;\n",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": true,
+          "dynamicSeverity": false,
+          "relationTypes": []
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 860,
+          "layoutY": 510
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889940-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Ende Überfall",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Überfall",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\ndetails.beendet = true;\nreturn details;\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 1140,
+          "layoutY": 510
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889941-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Freigabe zurücksetzen",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "\nmetadata.scope = 'SHARED_SCOPE';\nreturn {msg: {freigabe: false}, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 630
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889942-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Online-Status verteilen",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "\nvar n = metadata.deviceName.replace('bank', '');\nvar out = {};\nout['on' + n] = (msgType == 'ACTIVITY_EVENT');\nmetadata.scope = 'SHARED_SCOPE';\nreturn {msg: out, metadata: metadata, msgType: 'POST_ATTRIBUTES_REQUEST'};\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 630
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889943-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbCreateAlarmNode",
+        "name": "Alarm Ausfall",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Ausfall",
+          "severity": "WARNING",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {filiale: metadata.deviceName};\nif (msg.ueberfallId != null) { details.ueberfallId = msg.ueberfallId; }\nreturn details;\n",
+          "propagate": false,
+          "propagateToOwner": false,
+          "propagateToTenant": false,
+          "useMessageAlarmData": false,
+          "overwriteAlarmDetails": true,
+          "dynamicSeverity": false,
+          "relationTypes": []
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 860,
+          "layoutY": 630
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889944-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.action.TbClearAlarmNode",
+        "name": "Ende Ausfall",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "alarmType": "Ausfall",
+          "scriptLang": "TBEL",
+          "alarmDetailsBuildJs": "",
+          "alarmDetailsBuildTbel": "\nvar details = {};\nif (metadata.prevAlarmDetails != null) {\n    details = JSON.parse(metadata.prevAlarmDetails);\n    metadata.remove('prevAlarmDetails');\n}\ndetails.beendet = true;\nreturn details;\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 1140,
+          "layoutY": 630
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889945-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "alleHoechste geändert?",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "return msg.alleHoechste != null;"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 300,
+          "layoutY": 750
+        }
+      },
+      {
+        "id": {
+          "entityType": "RULE_NODE",
+          "id": "60889946-016b-11f2-a015-af5f8c5d85c1"
+        },
+        "createdTime": 1798317109460,
+        "ruleChainId": {
+          "entityType": "RULE_CHAIN",
+          "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+        },
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "alleHoechste verteilen",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "",
+          "tbelScript": "\nmetadata.scope = 'SHARED_SCOPE';\nreturn {msg: {alleHoechste: msg.alleHoechste == true}, metadata: metadata,\n        msgType: 'POST_ATTRIBUTES_REQUEST'};\n"
+        },
+        "externalId": null,
+        "additionalInfo": {
+          "layoutX": 580,
+          "layoutY": 750
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 2,
+        "type": "Post attributes"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 3,
+        "type": "Post telemetry"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 17,
+        "type": "Activity Event"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 17,
+        "type": "Inactivity Event"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 18,
+        "type": "Inactivity Event"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 19,
+        "type": "Activity Event"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 20,
+        "type": "Attributes Updated"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 4,
+        "type": "True"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 9,
+        "type": "True"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 6,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 7,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 6,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 7,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 10,
+        "type": "gas_an"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 11,
+        "type": "gas_aus"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 12,
+        "type": "einbruch_an"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 13,
+        "type": "einbruch_aus"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 14,
+        "type": "ueberfall_an"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 15,
+        "type": "ueberfall_aus"
+      },
+      {
+        "fromIndex": 9,
+        "toIndex": 16,
+        "type": "ueberfall_aus"
+      },
+      {
+        "fromIndex": 16,
+        "toIndex": 8,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 17,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 17,
+        "toIndex": 6,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 17,
+        "toIndex": 7,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 20,
+        "toIndex": 21,
+        "type": "True"
+      },
+      {
+        "fromIndex": 21,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 21,
+        "toIndex": 6,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 21,
+        "toIndex": 7,
+        "type": "Success"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

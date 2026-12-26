@@ -1,0 +1,994 @@
+{
+  "id": {
+    "entityType": "DASHBOARD",
+    "id": "7a579260-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "createdTime": 1798316293766,
+  "tenantId": {
+    "entityType": "TENANT",
+    "id": "60640c30-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "title": "Bankverbund",
+  "name": "Bankverbund",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "assignedCustomers": null,
+  "configuration": {
+    "description": "Zentrale des Bankverbunds (3 Filialen)",
+    "widgets": {
+      "99e6651e-8e61-5b37-997e-48c1d64e42b6": {
+        "id": "99e6651e-8e61-5b37-997e-48c1d64e42b6",
+        "typeFullFqn": "system.cards.entities_table",
+        "type": "latest",
+        "sizeX": 24,
+        "sizeY": 5,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "entitiesTitle": "Filialen",
+            "enableSearch": true,
+            "enableSelectColumnDisplay": true,
+            "enableStickyHeader": true,
+            "enableStickyAction": true,
+            "reserveSpaceForHiddenAction": "true",
+            "displayEntityName": true,
+            "displayEntityLabel": true,
+            "displayEntityType": false,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "pageStepCount": 3,
+            "pageStepIncrement": 10,
+            "defaultSortOrder": "entityName",
+            "useRowStyleFunction": false,
+            "entityNameColumnTitle": "Filiale",
+            "entityLabelColumnTitle": "Name"
+          },
+          "title": "Filialen",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "showLegend": false,
+          "datasources": [
+            {
+              "type": "entity",
+              "name": null,
+              "entityAliasId": "bc03790c-fdaf-5468-9539-310f4ca0412f",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "active",
+                  "type": "attribute",
+                  "label": "Status",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? '<span style=\"color:#2e7d32;font-weight:600\">online</span>' : '<span style=\"color:#c62828;font-weight:600\">OFFLINE</span>';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.64189113
+                },
+                {
+                  "name": "geld",
+                  "type": "timeseries",
+                  "label": "Geld %",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.73437473
+                },
+                {
+                  "name": "stufeText",
+                  "type": "timeseries",
+                  "label": "Sicherheitsstufe",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.50027799
+                },
+                {
+                  "name": "gas",
+                  "type": "timeseries",
+                  "label": "Gas",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? '<span style=\"color:#c62828;font-weight:600\">ALARM</span>' : '–';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.97803854
+                },
+                {
+                  "name": "einbruch",
+                  "type": "timeseries",
+                  "label": "Einbruch",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? '<span style=\"color:#c62828;font-weight:600\">ALARM</span>' : '–';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.03509638
+                },
+                {
+                  "name": "ueberfall",
+                  "type": "timeseries",
+                  "label": "Überfall",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? '<span style=\"color:#c62828;font-weight:600\">ALARM</span>' : '–';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.50511344
+                },
+                {
+                  "name": "tuerAuf",
+                  "type": "timeseries",
+                  "label": "Tür",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? 'auf' : 'zu';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.19454299
+                },
+                {
+                  "name": "fensterAuf",
+                  "type": "timeseries",
+                  "label": "Fenster",
+                  "color": "#2196f3",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "return value === true || value === 'true' ? 'auf' : 'zu';",
+                    "useCellStyleFunction": false,
+                    "cellStyleFunction": ""
+                  },
+                  "_hash": 0.81199581
+                },
+                {
+                  "name": "luefter",
+                  "type": "timeseries",
+                  "label": "Lüfter",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.08284788
+                },
+                {
+                  "name": "allesVoll",
+                  "type": "timeseries",
+                  "label": "Alle voll",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.57400392
+                },
+                {
+                  "name": "quelle",
+                  "type": "timeseries",
+                  "label": "Quelle",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.31690605
+                }
+              ]
+            }
+          ],
+          "configMode": "basic",
+          "actions": {},
+          "showTitleIcon": false,
+          "titleIcon": "list",
+          "iconColor": null
+        }
+      },
+      "47f9b19c-e5a8-54f7-9468-6ce2a29727c2": {
+        "id": "47f9b19c-e5a8-54f7-9468-6ce2a29727c2",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "type": "alarm",
+        "sizeX": 12,
+        "sizeY": 6,
+        "row": 5,
+        "col": 0,
+        "config": {
+          "timewindow": {
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 604800000
+            },
+            "selectedTab": 0
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "enableSelection": true,
+            "enableSearch": true,
+            "displayDetails": true,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "allowAssign": true,
+            "displayActivity": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-createdTime",
+            "enableSelectColumnDisplay": true,
+            "enableStickyAction": false,
+            "enableFilter": true,
+            "entitiesTitle": null,
+            "alarmsTitle": "Aktive Alarme"
+          },
+          "title": "Aktive Alarme",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "alarmSource": {
+            "type": "entity",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Zeit",
+                "color": "#2196f3",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.021092237451093787
+              },
+              {
+                "name": "originatorDisplayName",
+                "type": "alarm",
+                "label": "Filiale",
+                "color": "#4caf50",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.2780007688856758
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Alarmart",
+                "color": "#f44336",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.7323586880398418
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Stufe",
+                "color": "#ffc107",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "useCellContentFunction": false
+                },
+                "_hash": 0.09927019860088193
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "color": "#607d8b",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.6588418951443418
+              },
+              {
+                "name": "assignee",
+                "type": "alarm",
+                "label": "Zugewiesen",
+                "color": "#9c27b0",
+                "settings": {},
+                "_hash": 0.5008441077416634
+              }
+            ],
+            "entityAliasId": "bc03790c-fdaf-5468-9539-310f4ca0412f",
+            "name": null
+          },
+          "alarmSearchStatus": "ACTIVE",
+          "alarmsPollingInterval": 5,
+          "showTitleIcon": false,
+          "titleIcon": "warning",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "displayTimewindow": true,
+          "actions": {},
+          "alarmStatusList": [
+            "ACTIVE"
+          ],
+          "alarmSeverityList": [],
+          "alarmTypeList": [],
+          "searchPropagatedAlarms": false,
+          "configMode": "basic",
+          "alarmFilterConfig": null
+        }
+      },
+      "312d9a31-196c-5192-a734-edeb5ebceb33": {
+        "id": "312d9a31-196c-5192-a734-edeb5ebceb33",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "type": "alarm",
+        "sizeX": 12,
+        "sizeY": 6,
+        "row": 5,
+        "col": 12,
+        "config": {
+          "timewindow": {
+            "realtime": {
+              "realtimeType": 0,
+              "timewindowMs": 604800000
+            },
+            "selectedTab": 0
+          },
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "4px",
+          "settings": {
+            "enableSelection": true,
+            "enableSearch": true,
+            "displayDetails": true,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "allowAssign": true,
+            "displayActivity": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "defaultSortOrder": "-createdTime",
+            "enableSelectColumnDisplay": true,
+            "enableStickyAction": false,
+            "enableFilter": true,
+            "entitiesTitle": null,
+            "alarmsTitle": "Alarmverlauf"
+          },
+          "title": "Alarmverlauf (7 Tage)",
+          "dropShadow": true,
+          "enableFullscreen": true,
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400,
+            "padding": "5px 10px 5px 10px"
+          },
+          "useDashboardTimewindow": false,
+          "showLegend": false,
+          "alarmSource": {
+            "type": "entity",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Zeit",
+                "color": "#2196f3",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.021092237451093787
+              },
+              {
+                "name": "originatorDisplayName",
+                "type": "alarm",
+                "label": "Filiale",
+                "color": "#4caf50",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.2780007688856758
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Alarmart",
+                "color": "#f44336",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.7323586880398418
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Stufe",
+                "color": "#ffc107",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "useCellContentFunction": false
+                },
+                "_hash": 0.09927019860088193
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "color": "#607d8b",
+                "settings": {
+                  "useCellStyleFunction": false,
+                  "cellStyleFunction": "",
+                  "useCellContentFunction": false,
+                  "cellContentFunction": ""
+                },
+                "_hash": 0.6588418951443418
+              },
+              {
+                "name": "assignee",
+                "type": "alarm",
+                "label": "Zugewiesen",
+                "color": "#9c27b0",
+                "settings": {},
+                "_hash": 0.5008441077416634
+              }
+            ],
+            "entityAliasId": "bc03790c-fdaf-5468-9539-310f4ca0412f",
+            "name": null
+          },
+          "alarmSearchStatus": "ANY",
+          "alarmsPollingInterval": 5,
+          "showTitleIcon": false,
+          "titleIcon": "warning",
+          "iconColor": "rgba(0, 0, 0, 0.87)",
+          "iconSize": "24px",
+          "titleTooltip": "",
+          "widgetStyle": {},
+          "displayTimewindow": true,
+          "actions": {},
+          "alarmStatusList": [],
+          "alarmSeverityList": [],
+          "alarmTypeList": [],
+          "searchPropagatedAlarms": false,
+          "configMode": "basic",
+          "alarmFilterConfig": null
+        }
+      },
+      "53c6e171-b172-537c-9cca-ffd9a9eeff55": {
+        "id": "53c6e171-b172-537c-9cca-ffd9a9eeff55",
+        "typeFullFqn": "system.input_widgets.update_shared_integer_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 11,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "8603a94d-1682-5502-9ae0-81a651ce6d6e",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "geld",
+                  "type": "attribute",
+                  "label": "Geldstand %",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.7667859
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Geldstand Filiale 1 (%)",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "b34fbb53-407c-5353-bec7-21289577ebaf": {
+        "id": "b34fbb53-407c-5353-bec7-21289577ebaf",
+        "typeFullFqn": "system.input_widgets.update_shared_boolean_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 14,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "8603a94d-1682-5502-9ae0-81a651ce6d6e",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "freigabe",
+                  "type": "attribute",
+                  "label": "Ersatzfreigabe",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.65978269
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Ersatzfreigabe Überfall Filiale 1",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "99b07ddd-2f76-5cf6-8e37-5c1c6ba4adad": {
+        "id": "99b07ddd-2f76-5cf6-8e37-5c1c6ba4adad",
+        "typeFullFqn": "system.input_widgets.update_shared_integer_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 11,
+        "col": 8,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "18380047-31dd-5482-8294-1a6507468dd0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "geld",
+                  "type": "attribute",
+                  "label": "Geldstand %",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.34913604
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Geldstand Filiale 2 (%)",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "198201a4-990e-5e3c-99f4-6f87c51a4bdf": {
+        "id": "198201a4-990e-5e3c-99f4-6f87c51a4bdf",
+        "typeFullFqn": "system.input_widgets.update_shared_boolean_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 14,
+        "col": 8,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "18380047-31dd-5482-8294-1a6507468dd0",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "freigabe",
+                  "type": "attribute",
+                  "label": "Ersatzfreigabe",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.99669354
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Ersatzfreigabe Überfall Filiale 2",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "b962313a-fd0b-54fe-b6b8-a012b99b6e92": {
+        "id": "b962313a-fd0b-54fe-b6b8-a012b99b6e92",
+        "typeFullFqn": "system.input_widgets.update_shared_integer_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 11,
+        "col": 16,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "78ad8ba2-33b6-5c37-83fc-0fb4726db860",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "geld",
+                  "type": "attribute",
+                  "label": "Geldstand %",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.13598704
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Geldstand Filiale 3 (%)",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "177938cd-acf2-537a-b541-f5f9ba186dfc": {
+        "id": "177938cd-acf2-537a-b541-f5f9ba186dfc",
+        "typeFullFqn": "system.input_widgets.update_shared_boolean_attribute",
+        "type": "latest",
+        "sizeX": 8,
+        "sizeY": 3,
+        "row": 14,
+        "col": 16,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "78ad8ba2-33b6-5c37-83fc-0fb4726db860",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "freigabe",
+                  "type": "attribute",
+                  "label": "Ersatzfreigabe",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.27302798
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Ersatzfreigabe Überfall Filiale 3",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "99869806-b8f5-5fff-8e5c-226aaa70aaf1": {
+        "id": "99869806-b8f5-5fff-8e5c-226aaa70aaf1",
+        "typeFullFqn": "system.input_widgets.update_server_boolean_attribute",
+        "type": "latest",
+        "sizeX": 12,
+        "sizeY": 3,
+        "row": 17,
+        "col": 0,
+        "config": {
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "1aa1b7a5-3955-5b22-990d-05dfc72a5d3f",
+              "filterId": null,
+              "dataKeys": [
+                {
+                  "name": "alleHoechste",
+                  "type": "attribute",
+                  "label": "Alle Filialen auf höchste Stufe",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.79817133
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "#fff",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {},
+          "title": "Zentrale: alle auf höchste Stufe",
+          "dropShadow": true,
+          "enableFullscreen": false,
+          "widgetStyle": {},
+          "titleStyle": {
+            "fontSize": "16px",
+            "fontWeight": 400
+          },
+          "showLegend": false,
+          "actions": {}
+        }
+      },
+      "e9e7cdd1-bc71-5002-add5-370aa9a7e213": {
+        "id": "e9e7cdd1-bc71-5002-add5-370aa9a7e213",
+        "typeFullFqn": "system.cards.html_card",
+        "type": "static",
+        "sizeX": 12,
+        "sizeY": 3,
+        "row": 17,
+        "col": 12,
+        "config": {
+          "datasources": [
+            {
+              "type": "static",
+              "name": "function",
+              "dataKeys": [
+                {
+                  "name": "f(x)",
+                  "type": "function",
+                  "label": "Random",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "_hash": 0.15479322438769105,
+                  "funcBody": "var value = prevValue + Math.random() * 100 - 50;\nvar multiplier = Math.pow(10, 2 || 0);\nvar value = Math.round(value * multiplier) / multiplier;\nif (value < -1000) {\n\tvalue = -1000;\n} else if (value > 1000) {\n\tvalue = 1000;\n}\nreturn value;"
+                }
+              ]
+            }
+          ],
+          "showTitle": true,
+          "backgroundColor": "rgb(255, 255, 255)",
+          "color": "rgba(0, 0, 0, 0.87)",
+          "padding": "8px",
+          "settings": {
+            "cardHtml": "<div style='padding:8px;font-size:13px;line-height:1.4'><b>Bedienung</b><br>Geldstand: Wert eingeben und bestätigen, die Filiale übernimmt ihn sofort.<br>Ersatzfreigabe: nur wirksam, wenn bei einem Überfall eine der anderen Filialen <b>offline</b> ist. Die verbleibende Filiale muss trotzdem mit ihrer Karte bestätigen. Wird nach Ende des Überfalls automatisch zurückgesetzt.<br>Offline: nach 15 s ohne Lebenszeichen.</div>",
+            "cardCss": ".card {\n    font-weight: bold;\n    font-size: 32px;\n    color: #999;\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}"
+          },
+          "title": "Hinweise",
+          "dropShadow": true
+        }
+      }
+    },
+    "entityAliases": {
+      "bc03790c-fdaf-5468-9539-310f4ca0412f": {
+        "id": "bc03790c-fdaf-5468-9539-310f4ca0412f",
+        "alias": "Filialen",
+        "filter": {
+          "type": "deviceType",
+          "resolveMultiple": true,
+          "deviceTypes": [
+            "Bank"
+          ],
+          "deviceNameFilter": ""
+        }
+      },
+      "8603a94d-1682-5502-9ae0-81a651ce6d6e": {
+        "id": "8603a94d-1682-5502-9ae0-81a651ce6d6e",
+        "alias": "Filiale 1",
+        "filter": {
+          "type": "singleEntity",
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "7a1ecf20-0169-11f2-a015-af5f8c5d85c1"
+          }
+        }
+      },
+      "18380047-31dd-5482-8294-1a6507468dd0": {
+        "id": "18380047-31dd-5482-8294-1a6507468dd0",
+        "alias": "Filiale 2",
+        "filter": {
+          "type": "singleEntity",
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "7a331a70-0169-11f2-a015-af5f8c5d85c1"
+          }
+        }
+      },
+      "78ad8ba2-33b6-5c37-83fc-0fb4726db860": {
+        "id": "78ad8ba2-33b6-5c37-83fc-0fb4726db860",
+        "alias": "Filiale 3",
+        "filter": {
+          "type": "singleEntity",
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "7a40af00-0169-11f2-a015-af5f8c5d85c1"
+          }
+        }
+      },
+      "1aa1b7a5-3955-5b22-990d-05dfc72a5d3f": {
+        "id": "1aa1b7a5-3955-5b22-990d-05dfc72a5d3f",
+        "alias": "Zentrale",
+        "filter": {
+          "type": "singleEntity",
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "ASSET",
+            "id": "7a4a7300-0169-11f2-a015-af5f8c5d85c1"
+          }
+        }
+      }
+    },
+    "filters": {},
+    "states": {
+      "default": {
+        "name": "Bankverbund",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "99e6651e-8e61-5b37-997e-48c1d64e42b6": {
+                "sizeX": 24,
+                "sizeY": 5,
+                "row": 0,
+                "col": 0
+              },
+              "47f9b19c-e5a8-54f7-9468-6ce2a29727c2": {
+                "sizeX": 12,
+                "sizeY": 6,
+                "row": 5,
+                "col": 0
+              },
+              "312d9a31-196c-5192-a734-edeb5ebceb33": {
+                "sizeX": 12,
+                "sizeY": 6,
+                "row": 5,
+                "col": 12
+              },
+              "53c6e171-b172-537c-9cca-ffd9a9eeff55": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 11,
+                "col": 0
+              },
+              "b34fbb53-407c-5353-bec7-21289577ebaf": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 14,
+                "col": 0
+              },
+              "99b07ddd-2f76-5cf6-8e37-5c1c6ba4adad": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 11,
+                "col": 8
+              },
+              "198201a4-990e-5e3c-99f4-6f87c51a4bdf": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 14,
+                "col": 8
+              },
+              "b962313a-fd0b-54fe-b6b8-a012b99b6e92": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 11,
+                "col": 16
+              },
+              "177938cd-acf2-537a-b541-f5f9ba186dfc": {
+                "sizeX": 8,
+                "sizeY": 3,
+                "row": 14,
+                "col": 16
+              },
+              "99869806-b8f5-5fff-8e5c-226aaa70aaf1": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "row": 17,
+                "col": 0
+              },
+              "e9e7cdd1-bc71-5002-add5-370aa9a7e213": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "row": 17,
+                "col": 12
+              }
+            },
+            "gridSettings": {
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%"
+            }
+          }
+        }
+      }
+    },
+    "timewindow": {
+      "displayValue": "",
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 1,
+        "interval": 1000,
+        "timewindowMs": 60000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": true,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true
+    }
+  },
+  "resources": null,
+  "version": 2,
+  "externalId": null
+}

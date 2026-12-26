@@ -1,0 +1,13 @@
+# Geheimnisse (Vorlagen *.example werden eingecheckt)
+secrets.h
+.env
+# Build und Python
+build/
+*.bin
+*.elf
+.venv/
+__pycache__/
+.pytest_cache/
+native/build/
+*.dylib
+.DS_Store

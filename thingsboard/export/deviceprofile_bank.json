@@ -1,0 +1,43 @@
+{
+  "id": {
+    "entityType": "DEVICE_PROFILE",
+    "id": "7a13f9b0-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "createdTime": 1798316293323,
+  "tenantId": {
+    "entityType": "TENANT",
+    "id": "60640c30-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "name": "Bank",
+  "description": "KS5009 Bankfiliale (ESP32)",
+  "image": null,
+  "type": "DEFAULT",
+  "transportType": "DEFAULT",
+  "provisionType": "DISABLED",
+  "defaultRuleChainId": {
+    "entityType": "RULE_CHAIN",
+    "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "defaultDashboardId": null,
+  "defaultQueueName": null,
+  "provisionDeviceKey": null,
+  "firmwareId": null,
+  "softwareId": null,
+  "defaultEdgeRuleChainId": null,
+  "externalId": null,
+  "version": 5,
+  "default": false,
+  "profileData": {
+    "configuration": {
+      "type": "DEFAULT"
+    },
+    "transportConfiguration": {
+      "type": "DEFAULT"
+    },
+    "provisionConfiguration": {
+      "type": "DISABLED",
+      "provisionDeviceSecret": null
+    },
+    "alarms": null
+  }
+}
