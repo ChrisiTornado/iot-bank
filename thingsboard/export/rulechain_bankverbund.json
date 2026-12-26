@@ -13,12 +13,12 @@
     "type": "CORE",
     "firstRuleNodeId": {
       "entityType": "RULE_NODE",
-      "id": "d55f1980-0169-11f2-a015-af5f8c5d85c1"
+      "id": "60882410-016b-11f2-a015-af5f8c5d85c1"
     },
     "root": false,
     "debugMode": false,
     "externalId": null,
-    "version": 6,
+    "version": 7,
     "configuration": null,
     "additionalInfo": null
   },
@@ -27,15 +27,15 @@
       "entityType": "RULE_CHAIN",
       "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
     },
-    "version": 6,
+    "version": 7,
     "firstNodeIndex": 0,
     "nodes": [
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1980-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60882410-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109457,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -45,7 +45,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -62,9 +62,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1981-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b20-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -74,7 +74,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -95,9 +95,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1982-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b21-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -107,7 +107,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -130,9 +130,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1983-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b22-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -142,7 +142,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -161,9 +161,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1984-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b23-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -173,7 +173,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -192,9 +192,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1985-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b24-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -204,7 +204,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -229,9 +229,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f1986-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b25-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446488,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -241,7 +241,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -266,9 +266,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4090-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60884b26-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109458,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -278,7 +278,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -303,9 +303,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4091-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887230-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -315,7 +315,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -338,9 +338,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4092-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887231-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -350,7 +350,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -369,9 +369,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4093-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887232-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -381,7 +381,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -409,9 +409,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4094-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887233-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -421,7 +421,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -441,9 +441,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4095-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887234-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -453,7 +453,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -481,9 +481,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f4096-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887235-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446489,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -493,7 +493,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -513,9 +513,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a0-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60887236-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109459,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -525,7 +525,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -553,9 +553,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a1-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889940-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -565,7 +565,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -585,9 +585,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a2-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889941-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -597,7 +597,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -616,9 +616,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a3-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889942-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -628,7 +628,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -647,9 +647,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a4-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889943-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -659,7 +659,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -687,9 +687,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f67a5-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889944-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446490,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -699,7 +699,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -719,9 +719,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f8eb0-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889945-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446491,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -731,7 +731,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
@@ -750,9 +750,9 @@
       {
         "id": {
           "entityType": "RULE_NODE",
-          "id": "d55f8eb1-0169-11f2-a015-af5f8c5d85c1"
+          "id": "60889946-016b-11f2-a015-af5f8c5d85c1"
         },
-        "createdTime": 1798316446491,
+        "createdTime": 1798317109460,
         "ruleChainId": {
           "entityType": "RULE_CHAIN",
           "id": "7a066520-0169-11f2-a015-af5f8c5d85c1"
@@ -762,7 +762,7 @@
         "debugSettings": {
           "failuresEnabled": true,
           "allEnabled": false,
-          "allEnabledUntil": 1798317346487
+          "allEnabledUntil": 0
         },
         "singletonMode": false,
         "queueName": null,
