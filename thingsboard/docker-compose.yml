@@ -1,0 +1,48 @@
+# ThingsBoard Community Edition, Single Node, nach offizieller Doku
+# https://thingsboard.io/docs/user-guide/install/docker/
+# Feste Image-Tags, eigener Projektname -> stört keine anderen Docker-Projekte.
+name: iot-bank
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_PASSWORD: postgres   # nur intern im Docker-Netz, Port wird NICHT veröffentlicht
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "thingsboard"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  thingsboard-ce:
+    image: thingsboard/tb-node:4.3.1.9
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"   # Web-UI und REST API
+      - "1883:1883"   # MQTT (ESP32 und Simulator)
+      - "7070:7070"   # Edge RPC (laut offizieller Compose-Datei)
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_PASSWORD: postgres
+      TB_QUEUE_TYPE: in-memory
+      # --- Lebenszeichen: offline nach 15 s (geprüft in /usr/share/thingsboard/bin/thingsboard.yml) ---
+      DEFAULT_INACTIVITY_TIMEOUT: "15"                  # Sekunden (state.defaultInactivityTimeoutInSec)
+      DEFAULT_STATE_CHECK_INTERVAL: "1"                 # Sekunden, Standard 60 wäre zu träge
+      TB_TRANSPORT_SESSIONS_INACTIVITY_TIMEOUT: "15000" # ms, muss >= Geräte-Timeout sein
+      TB_TRANSPORT_SESSIONS_REPORT_TIMEOUT: "1000"      # ms, Aktivität schneller an den Core melden
+    logging:
+      driver: json-file
+      options:
+        max-size: 100m
+        max-file: "10"
+
+volumes:
+  postgres-data:

@@ -1,0 +1,21 @@
+{
+  "id": {
+    "entityType": "DASHBOARD",
+    "id": "7a579260-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "createdTime": 1798316293766,
+  "tenantId": {
+    "entityType": "TENANT",
+    "id": "60640c30-0169-11f2-a015-af5f8c5d85c1"
+  },
+  "title": "Bankverbund",
+  "name": "Bankverbund",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "assignedCustomers": null,
+  "configuration": null,
+  "resources": null,
+  "version": 1,
+  "externalId": null
+}
