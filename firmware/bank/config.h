@@ -49,7 +49,7 @@
 // UIDs auslesen: Karte an den Leser halten, der Serielle Monitor zeigt
 //   "RFID: unbekannte Karte UID=XX:XX:XX:XX"
 // Die UID gehört in secrets.h (nicht eingecheckt, persönliche Karten), z. B.:
-//   #define KARTE_F3 "04:5B:2C:62:60:6E:80"
+//   #define KARTE_F3 "04:AA:BB:CC:DD:EE:FF"
 // Jede Filiale muss alle drei UIDs kennen. Ohne Karte: im Seriellen Monitor "karte 3".
 #ifndef KARTE_F1
 #define KARTE_F1 "00:00:00:01"  // Platzhalter

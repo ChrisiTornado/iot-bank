@@ -22,7 +22,7 @@ Am Haus (26.12.2026, über den iPhone-Hotspot) **getestet** [Haus]:
 
 Am Haus gefunden und behoben:
 - **Fehlalarm Einbruch direkt nach dem Start.** Ohne Netz gilt sofort die höchste Stufe, und der PIR liefert beim Einschalten HIGH. Der PIR wird jetzt nach dem Start 30 s ignoriert.
-- **Heim-WLAN `UPCB543347`.** Der ESP32 sieht es nur mit −83 bis −85 dBm. Die Anmeldung scheitert (Grund 2 AUTH_EXPIRE bzw. 201). Lösung: iPhone-Hotspot oder das Haus näher an den Router stellen.
+- **Heim-WLAN (UPC-Router).** Der ESP32 sieht es nur mit −83 bis −85 dBm. Die Anmeldung scheitert (Grund 2 AUTH_EXPIRE bzw. 201). Lösung: iPhone-Hotspot oder das Haus näher an den Router stellen.
 - **iPhone-Hotspot.** Im Namen steht das typografische `’` (U+2019), und „iPhone“ wird mit großem P geschrieben. „Kompatibilität maximieren“ muss an sein (2,4 GHz). Im Hotspot hat der Mac eine andere IP (zuletzt 172.20.10.11). Nach jedem Netzwechsel `make secrets` und `make flashen` ausführen.
 - **Diagnose:**
   - Die Firmware zeigt beim WLAN-Abbruch den Grund an.
