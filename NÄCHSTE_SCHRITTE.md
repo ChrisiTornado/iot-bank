@@ -11,7 +11,23 @@ Stand: 26.12.2026. Der Code liegt auf dem Branch `worktree-bank-projekt` im Ordn
 
 Legende: **[Haus]** am echten KS5009 ausgeführt, **[TB]** gegen das laufende ThingsBoard mit MQTT-Clients bzw. dem Simulator ausgeführt, **[Unit]** native Unit-Tests der Firmware-Logik, **[Build]** nur kompiliert, **[ungetestet]**.
 
-Am Haus wurde **noch nichts** ausgeführt. Die Firmware ist nicht geflasht.
+Am Haus (26.12.2026, über den iPhone-Hotspot) **getestet** [Haus]:
+- Firmware geflasht.
+- WLAN verbunden (RSSI −50 dBm).
+- MQTT zu ThingsBoard verbunden. In ThingsBoard erscheinen bank3 `active=true`, `quelle=esp32` und Telemetrie.
+- Geldstand 80 % aus dem Shared Attribute übernommen.
+- Ohne die anderen Filialen gilt korrekt die höchste Stufe.
+- Serieller Befehl `karte 3` hat einen Einbruch quittiert.
+- Alles Weitere am Haus ist noch ungetestet (siehe 2.3).
+
+Am Haus gefunden und behoben:
+- **Fehlalarm Einbruch direkt nach dem Start.** Ohne Netz gilt sofort die höchste Stufe, und der PIR liefert beim Einschalten HIGH. Der PIR wird jetzt nach dem Start 30 s ignoriert.
+- **Heim-WLAN `UPCB543347`.** Der ESP32 sieht es nur mit −83 bis −85 dBm. Die Anmeldung scheitert (Grund 2 AUTH_EXPIRE bzw. 201). Lösung: iPhone-Hotspot oder das Haus näher an den Router stellen.
+- **iPhone-Hotspot.** Im Namen steht das typografische `’` (U+2019), und „iPhone“ wird mit großem P geschrieben. „Kompatibilität maximieren“ muss an sein (2,4 GHz). Im Hotspot hat der Mac eine andere IP (zuletzt 172.20.10.11). Nach jedem Netzwechsel `make secrets` und `make flashen` ausführen.
+- **Diagnose:**
+  - Die Firmware zeigt beim WLAN-Abbruch den Grund an.
+  - `firmware/wlan_scan` listet alle 2,4-GHz-Netze mit Signalstärke.
+  - Mit `.venv/bin/python tools/seriell.py --sekunden 30 --befehl status` liest man den Monitor mit und schickt Befehle.
 
 | Bereich | Stand | Test |
 |---------|-------|------|

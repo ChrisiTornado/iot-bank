@@ -11,6 +11,7 @@ BankCore* bc_neu_konfig(uint8_t nr, uint32_t aufwaermMs, uint32_t gasFreiMs, uin
   k.aufwaermMs = aufwaermMs;
   k.gasFreiMs = gasFreiMs;
   k.pirSperreMs = pirSperreMs;
+  k.pirAufwaermMs = aufwaermMs;  // Tests: gleiche Aufwärmzeit wie Gas
   return new BankCore(nr, k);
 }
 void bc_frei(BankCore* b) { delete b; }
